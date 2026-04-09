@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surya Talari</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #6366f1;
+    --bg: #0b0f19;
+    --card: #111827;
+    --text: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+    
+  
+}
+
+/* Scroll Progress */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--primary);
+    width: 0%;
+    z-index: 100;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 30px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(90deg, #6366f1, #22c55e);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Sections */
+section {
+    padding: 100px 10%;
+    opacity: 0;
+    transform: translateY(80px);
+    transition: all 1s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* Cards */
+.card {
+    background: var(--card);
+    border-radius: 15px;
+    padding: 25px;
+    perspective: 1000px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-inner {
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0 40px rgba(99,102,241,0.4);
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+}
+
+/* Skills */
+.skill {
+    background: rgba(255,255,255,0.05);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+}
+.skill:hover {
+    background: var(--primary);
+    color: white;
+    transition: background 0.3s ease;
+}
+/* Cursor */
+.cursor {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    background: #6366f1;
+    border-radius: 50%;
+    pointer-events: block;
+    z-index: 100;
+clip-path: polygon(
+        0% 0%, 
+        100% 50%, 
+        60% 55%, 
+        75% 100%, 
+        50% 100%, 
+        40% 60%, 
+        0% 60%
+    );
+}
+
+/* Spotlight */
+.spotlight {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(99,102,241,0.25), transparent 60%);
+    pointer-events: none;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.6;
+}
+
+footer a {
+    color: var(--primary);
+    text-decoration: none;
+    margin-left: 10px;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+#mypage {
+    color: white;
+    transition: transform 0.3s ease;
+
+}
+#mypage:hover {
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+    transform: scale(1.1);
+    
+}
+.image {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    height: auto;
+}
+
+.image img {
+    width: 300px;
+    height: 400px;
+    padding-top: 50px;
+
+}
+
+.content {
+    text-align: left;
+}
+
+.photo {
+    display: flex;
+    justify-content: center;
+}  
+
+h3{
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(179, 180, 248, 0.5);
+}
+a{
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="spotlight" id="spotlight"></div>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero -->
+<section class="image">
+    <div class="hero">
+        <div><h1>Surya Talari</h1>
+        <p>Web Developer | Problem Solver | Tech Enthusiast</p></div>
+    </div>
+    <div>
+        <img src="../My Portfolio/My Photo.jpeg" alt="">
+    </div>
+</section>
+<!-- About -->
+<section id="about">
+    <h2 class="title">About Me</h2>
+    <div class="card">
+        <div class="card-inner">
+            I am a passionate and detail-oriented web developer fresher with a strong foundation in HTML, CSS, JavaScript, and modern web technologies. I enjoy building responsive, user-friendly websites and continuously improving my skills by working on real-world projects. I am eager to contribute to a dynamic team where I can learn, grow, and create impactful digital experiences.
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Projects -->
+<section id="projects">
+    <h2 class="title">Projects</h2>
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-inner">
+                <h3><img src="../My Portfolio/gps.png" alt="" style="width: 20px;height: 20px;"> GPS Communication Aid</h3>
+                <p>Developed a GPS-enabled microcontroller-based communication aid for deaf and mute individuals to enhance safety and accessibility.
+The system sends real-time location and predefined emergency messages to caregivers using GPS and communication modules.
+Designed a simple, user-friendly interface using button inputs for quick alerts.
+Implemented using embedded systems concepts with Arduino, GPS, and GSM technologies.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <h3>🍽️ Flavor Haven – Interactive Restaurant Ordering Website</h3>
+                <p>**Flavor Haven** is an interactive restaurant ordering website designed for a smooth and engaging user experience.
+It allows users to browse menus, view dish details, and place orders through an intuitive interface.
+The platform is fully responsive, ensuring seamless access across all devices.
+It highlights modern web design, interactivity, and strong front-end development skills.
+</p><br>
+<a href="https://flavorheavenn.netlify.app/"> You Can Watch Website Here</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <h3><img src="../My Portfolio/digital wallet" alt="" style="width: 20px;height: 20px;"> Digital Wallet</h3>
+                <p>Developed a Digital Wallet System that enables users to securely store money and perform online transactions such as payments, transfers, and balance management. The system provides features like user authentication, transaction history, and secure fund transfers between users. It is designed to offer a fast, convenient, and cashless payment experience while ensuring data security. This project demonstrates the implementation of backend logic, database management, and user-friendly interface design.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2 class="title">Skills</h2>
+    <div class="grid">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Java</div>
+        <div class="skill">MySQL</div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2 class="title">Contact</h2>
+    <div class="card">
+        <div class="card-inner">
+            <p>Email: suryatalari66@example.com</p>
+            <p>Phone: +91 78997 29089</p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/talari-surya-153805313/" target="_blank" id="mypage">https://www.linkedin.com/in/talari-surya-153805313/</a></p>
+            <p>GitHub: <a href="https://github.com/SURYATALARI25" target="_blank" id="mypage">https://github.com/SURYATALARI25</a></p>
+        </div>
+    </div>
+</section>
+<footer>
+    © 2026 Surya Talari | <a href="#contact">Contact Me</a>
+
+</footer>
+
+<script>
+
+/* Scroll Progress */
+window.addEventListener("scroll", () => {
+    let scroll = document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById("progress").style.width = (scroll / height) * 100 + "%";
+});
+
+/* Section Reveal */
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        if(sec.getBoundingClientRect().top < window.innerHeight - 100){
+            sec.classList.add("visible");
+        }
+    });
+});
+
+/* 3D Tilt */
+document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateX = -(y - rect.height/2)/10;
+        const rotateY = (x - rect.width/2)/10;
+
+        card.querySelector(".card-inner").style.transform =
+            `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.querySelector(".card-inner").style.transform = "rotateX(0) rotateY(0)";
+    });
+});
+
+/* Spotlight */
+const spotlight = document.getElementById("spotlight");
+document.addEventListener("mousemove", e => {
+    spotlight.style.left = e.clientX + "px";
+    spotlight.style.top = e.clientY + "px";
+});
+
+/* Cursor */
+const cursor = document.getElementById("cursor");
+document.addEventListener("mousemove", e => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+});
+
+/* Magnetic Nav */
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("mousemove", e => {
+        const rect = link.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width/2;
+        const y = e.clientY - rect.top - rect.height/2;
+        link.style.transform = `translate(${x*0.3}px, ${y*0.3}px)`;
+    });
+
+    link.addEventListener("mouseleave", () => {
+        link.style.transform = "translate(0,0)";
+    });
+});
+
+/* Parallax */
+const hero = document.querySelector(".hero");
+window.addEventListener("scroll", () => {
+    hero.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+});
+
+</script>
+
+</body>
+</html>
